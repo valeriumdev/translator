@@ -1,81 +1,225 @@
 [gd_scene format=3 uid="uid://dss8vm6q5yhwd"]
 
-[ext_resource type="Script" uid="uid://dod3yosldmugy" path="res://script/ui.gd" id="1_vrdfc"]
 [ext_resource type="Script" uid="uid://jc86srayh8id" path="res://script/font_size.gd" id="2_mnow5"]
-[ext_resource type="PackedScene" uid="uid://c6y3nwbtkbt8e" path="res://scene/text_action.tscn" id="3_kee8w"]
+[ext_resource type="Script" uid="uid://ci4ad3y1i7la6" path="res://script/lang_selector.gd" id="2_xcrjw"]
+[ext_resource type="Script" uid="uid://b2du70o68k7a6" path="res://script/always_on_top.gd" id="3_xcrjw"]
+[ext_resource type="Texture2D" uid="uid://cucbpwdn1pv5x" path="res://icon/swap.svg" id="4_vqisl"]
+[ext_resource type="Script" uid="uid://fxg58f8dvkiq" path="res://script/text.gd" id="5_xcrjw"]
+[ext_resource type="Texture2D" uid="uid://bmjce82a3dpgm" path="res://icon/clipboard-pen.svg" id="7_vqisl"]
+[ext_resource type="Texture2D" uid="uid://bb2a0hn75ini5" path="res://icon/x.svg" id="7_xcrjw"]
+[ext_resource type="Script" uid="uid://cietxcjt3h621" path="res://script/translate_reqwest.gd" id="8_vqisl"]
+[ext_resource type="Texture2D" uid="uid://brbqlvjwwb5od" path="res://icon/copy.svg" id="8_xcrjw"]
 
-[sub_resource type="GDScript" id="GDScript_s2f8l"]
-script/source = "extends CheckBox
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vq2wp"]
 
-func _ready() -> void:
-	set_pressed(Ui.get_data().always_on_top)
-	_on_button_up()
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kjcoq"]
 
-func _on_button_up() -> void:
-	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP, is_pressed() )
-"
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fje11"]
 
 [node name="Ui" type="CanvasLayer" unique_id=1103975924]
-script = ExtResource("1_vrdfc")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1570283326]
+[node name="translate_reqwest" type="HTTPRequest" parent="." unique_id=1254596683]
+unique_name_in_owner = true
+process_mode = 3
+script = ExtResource("8_vqisl")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=54095841]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1570283326]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 alignment = 1
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=154801717]
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=154801717]
 layout_mode = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer2" unique_id=206266158]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=206266158]
 layout_mode = 2
 text = "Размер шрифта"
 
-[node name="font_size" type="SpinBox" parent="VBoxContainer/HBoxContainer2" unique_id=1361540445]
+[node name="font_size" type="SpinBox" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1361540445]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 8
+size_flags_horizontal = 4
 rounded = true
 allow_greater = true
+alignment = 1
 script = ExtResource("2_mnow5")
 
-[node name="always_on_top" type="CheckBox" parent="VBoxContainer/HBoxContainer2" unique_id=862059972]
+[node name="always_on_top" type="CheckBox" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=862059972]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 10
 button_pressed = true
 text = "Всегда сверху"
-script = SubResource("GDScript_s2f8l")
+script = ExtResource("3_xcrjw")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=231267872]
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=672581915]
+layout_mode = 2
+alignment = 1
+
+[node name="lang_from" type="OptionButton" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1795844733]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+selected = 0
+item_count = 11
+popup/item_0/text = "Определить язык"
+popup/item_0/id = 0
+popup/item_1/text = "Русский"
+popup/item_1/id = 1
+popup/item_2/text = "Английский"
+popup/item_2/id = 2
+popup/item_3/text = "Немецкий"
+popup/item_3/id = 3
+popup/item_4/text = "Французский"
+popup/item_4/id = 4
+popup/item_5/text = "Испанский"
+popup/item_5/id = 5
+popup/item_6/text = "Итальянский"
+popup/item_6/id = 6
+popup/item_7/text = "Японский"
+popup/item_7/id = 7
+popup/item_8/text = "Корейский"
+popup/item_8/id = 8
+popup/item_9/text = "Китайский (упрощённый)"
+popup/item_9/id = 9
+popup/item_10/text = "Китайский (традиционный)"
+popup/item_10/id = 10
+script = ExtResource("2_xcrjw")
+
+[node name="swap" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=509349097]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("4_vqisl")
+icon_alignment = 1
+
+[node name="lang_to" type="OptionButton" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1178342100]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+selected = 0
+item_count = 10
+popup/item_0/text = "Русский"
+popup/item_0/id = 1
+popup/item_1/text = "Английский"
+popup/item_1/id = 2
+popup/item_2/text = "Немецкий"
+popup/item_2/id = 3
+popup/item_3/text = "Французский"
+popup/item_3/id = 4
+popup/item_4/text = "Испанский"
+popup/item_4/id = 5
+popup/item_5/text = "Итальянский"
+popup/item_5/id = 6
+popup/item_6/text = "Японский"
+popup/item_6/id = 7
+popup/item_7/text = "Корейский"
+popup/item_7/id = 8
+popup/item_8/text = "Китайский (упрощённый)"
+popup/item_8/id = 9
+popup/item_9/text = "Китайский (традиционный)"
+popup/item_9/id = 10
+script = ExtResource("2_xcrjw")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1436600590]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/separation = 12
+alignment = 1
 
-[node name="text_action" parent="VBoxContainer/HBoxContainer" unique_id=910245893 instance=ExtResource("3_kee8w")]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=263757591]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="language" parent="VBoxContainer/HBoxContainer/text_action/VBoxContainer/HBoxContainer2" parent_id_path=PackedInt32Array(910245893, 1485112445) index="0" unique_id=1154659016]
-text = "ru"
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer" unique_id=2018456071]
+layout_mode = 2
 
-[node name="text" parent="VBoxContainer/HBoxContainer/text_action/VBoxContainer" parent_id_path=PackedInt32Array(910245893, 1052281784) index="1" unique_id=680760957 node_paths=PackedStringArray("translate_to")]
-translate_to = NodePath("../../../text_action2/VBoxContainer/text")
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=935645565]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 7
 
-[node name="text_action2" parent="VBoxContainer/HBoxContainer" unique_id=1217891504 instance=ExtResource("3_kee8w")]
+[node name="text" type="TextEdit" parent="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer" unique_id=680760957]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_vq2wp")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_kjcoq")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_fje11")
+wrap_mode = 1
+script = ExtResource("5_xcrjw")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1057936953]
+layout_mode = 2
+alignment = 1
+
+[node name="paste" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1663748562]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Вставить"
+icon = ExtResource("7_vqisl")
+
+[node name="clean" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=39007916]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Очистить"
+icon = ExtResource("7_xcrjw")
+
+[node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=703760816]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="language" parent="VBoxContainer/HBoxContainer/text_action2/VBoxContainer/HBoxContainer2" parent_id_path=PackedInt32Array(1217891504, 1485112445) index="0" unique_id=1154659016]
-text = "en"
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer2" unique_id=1860975827]
+layout_mode = 2
 
-[node name="text" parent="VBoxContainer/HBoxContainer/text_action2/VBoxContainer" parent_id_path=PackedInt32Array(1217891504, 1052281784) index="1" unique_id=680760957 node_paths=PackedStringArray("translate_to")]
-translate_to = NodePath("../../../text_action/VBoxContainer/text")
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer2/VBoxContainer" unique_id=1488570630]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 7
 
-[connection signal="value_changed" from="VBoxContainer/HBoxContainer2/font_size" to="VBoxContainer/HBoxContainer2/font_size" method="_on_value_changed"]
-[connection signal="button_up" from="VBoxContainer/HBoxContainer2/always_on_top" to="VBoxContainer/HBoxContainer2/always_on_top" method="_on_button_up"]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer2/VBoxContainer/MarginContainer" unique_id=1985626506]
+layout_mode = 2
 
-[editable path="VBoxContainer/HBoxContainer/text_action"]
-[editable path="VBoxContainer/HBoxContainer/text_action2"]
+[node name="translated_text" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer2/VBoxContainer/MarginContainer/ScrollContainer" unique_id=1523461548]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+autowrap_mode = 3
+
+[node name="copy" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer2/VBoxContainer" unique_id=240527652]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 0
+text = " Копировать"
+icon = ExtResource("8_xcrjw")
+
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/HBoxContainer2/font_size" to="MarginContainer/VBoxContainer/HBoxContainer2/font_size" method="_on_value_changed"]
+[connection signal="button_up" from="MarginContainer/VBoxContainer/HBoxContainer2/always_on_top" to="MarginContainer/VBoxContainer/HBoxContainer2/always_on_top" method="_on_button_up"]
+[connection signal="button_up" from="MarginContainer/VBoxContainer/HBoxContainer3/swap" to="MarginContainer/VBoxContainer/HBoxContainer3/lang_from" method="_on_swap_button_up"]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/text" to="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/text" method="_on_focus_entered"]
+[connection signal="text_changed" from="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/text" to="translate_reqwest" method="add_request"]
+[connection signal="button_up" from="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer/paste" to="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/text" method="_on_paste_button_up"]
+[connection signal="button_up" from="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer/clean" to="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/text" method="_on_clean_button_up"]
+[connection signal="button_up" from="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer2/VBoxContainer/copy" to="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/text" method="_on_copy_button_up"]

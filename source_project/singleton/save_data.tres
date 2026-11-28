@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="SaveData" format=3 uid="uid://c6lsagy6xm0gf"]
-
-[ext_resource type="Script" uid="uid://cdbhy2njf2oro" path="res://script/save_data.gd" id="1_me0la"]
-
-[resource]
-script = ExtResource("1_me0la")
-window_rect2i = Rect2i(3960, 930, 720, 240)
-metadata/_custom_type_script = "uid://cdbhy2njf2oro"

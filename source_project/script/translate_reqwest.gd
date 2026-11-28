@@ -1,41 +1,41 @@
-extends HTTPRequest
+class_name TranslateRequest extends HTTPRequest
 
 var busy : bool = false
-var last_receiver : TranslateText = null
 var last_url : String = ""
 
-func add_request(receiver : TranslateText,url : String) -> void:
-	last_receiver = receiver
-	last_url = url
-	if busy : return
-	request_completed.connect(_on_request_completed.bind(receiver,url),CONNECT_ONE_SHOT)
-	var error : Error = request(url)
-	if error != Error.OK:
-		ErrorLabel.throw_error("Ошибка при создании HTTP-запроса Error: %s." % [error])
-		return
-	busy = true
+func _ready() -> void:
+	%swap.button_up.connect(add_request)
+	%paste.button_up.connect(add_request)
 
-func _on_request_completed(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray,receiver : TranslateText,url : String) -> void:
+func add_request() -> void:
+	var text : String = %text.get_text().uri_encode()
+	if text.is_empty():
+		return
+	var request_url : String = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + %lang_from.get_language_api() + "&tl=" + %lang_to.get_language_api() + "&dt=t&q=" + text
+	last_url = request_url
+	if busy : 
+		return
+	request_completed.connect(_on_request_completed.bind(request_url),CONNECT_ONE_SHOT)
+	busy = Expected.check(request(request_url),Error.OK,"Ошибка при создании HTTP-запроса.").is_ok
+
+func _on_request_completed(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray, url : String) -> void:
 	busy = false
 	if url != last_url:
-		add_request(last_receiver,last_url)
-	if result != HTTPRequest.RESULT_SUCCESS:
-		ErrorLabel.throw_error("Не удалось связаться с сервером перевода.")
-		return
-	if response_code != 200:
-		ErrorLabel.throw_error("Ошибка сервера: " + str(response_code))
-		return
+		add_request()
+	Expected.check(result, HTTPRequest.RESULT_SUCCESS, "Не удалось связаться с сервером перевода.")\
+		._and_then(Expected.check.bind(response_code,200,"Ошибка сервера: " + str(response_code)))\
+		._transform(_parse_json.bind(body))
+
+func _parse_json(body : PackedByteArray) -> void:
 	var json_string: String = body.get_string_from_utf8()
 	var json : JSON = JSON.new()
 	var parse_err : Error = json.parse(json_string)
-	
-	if parse_err != Error.OK:
-		ErrorLabel.throw_error("Ошибка парсинга JSON.")
+	if !Expected.check(parse_err, Error.OK, "Ошибка парсинга JSON."):
 		return
 	var response_data : Variant = json.get_data()
-	if response_data is Array && response_data.size() > 0 && response_data[0] is Array && response_data[0].size() > 0:
-		var translated_text: String = response_data[0][0][0]
-		receiver.set_text(translated_text)
-	else:
-		ErrorLabel.throw_error("Не удалось разобрать структуру ответа.")
-		
+	var translated_text: String = ""
+	if response_data is Array and not response_data.is_empty() and response_data[0] is Array:
+		for sentence in response_data[0]:
+			if sentence is Array and not sentence.is_empty() and sentence[0] is String:
+				translated_text += sentence[0]
+	%translated_text.set_text(translated_text)
