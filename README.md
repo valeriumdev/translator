@@ -3,6 +3,6 @@
 <img width="793" height="301" alt="{A926C52A-4631-45ED-ADFA-5E6F6DF1199E}" src="https://github.com/user-attachments/assets/309649dc-b9d9-4856-a0de-05fb32c8ce4d" />
 
 установка:  
-скачайте и распакуйте архив со страницы релизов
+скачайте и распакуйте архив со страницы релизов  
 готово
 
