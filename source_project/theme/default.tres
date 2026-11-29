@@ -1,0 +1,115 @@
+[gd_resource type="Theme" format=3 uid="uid://boa135ubs4l0g"]
+
+[ext_resource type="FontFile" uid="uid://24ohqti274iu" path="res://theme/Inter_18pt-Medium.ttf" id="1_jgayo"]
+[ext_resource type="StyleBox" uid="uid://c2mhkwi07xgmp" path="res://theme/buttons.tres" id="1_w3myb"]
+[ext_resource type="StyleBox" uid="uid://b74h1uscqx5bb" path="res://theme/button_hover.tres" id="2_jgayo"]
+[ext_resource type="StyleBox" uid="uid://cvfae0k1mk2wx" path="res://theme/button_pressed.tres" id="3_lm271"]
+[ext_resource type="StyleBox" uid="uid://whfjwb7jc2ww" path="res://theme/check_box.tres" id="4_pj44w"]
+[ext_resource type="StyleBox" uid="uid://2faxsv8g20y6" path="res://theme/check_box_pressed.tres" id="5_hpkgt"]
+[ext_resource type="FontFile" uid="uid://hoaxmgwdnxut" path="res://theme/Inter_18pt-Regular.ttf" id="7_jgayo"]
+[ext_resource type="StyleBox" uid="uid://bd5xlx6gpd4tf" path="res://theme/clickable.tres" id="7_v7g10"]
+[ext_resource type="StyleBox" uid="uid://jxnbbnfvu5g3" path="res://theme/option_button_hover.tres" id="8_ncfnl"]
+[ext_resource type="StyleBox" uid="uid://btil1350yhrr4" path="res://theme/panel_container.tres" id="9_rmiav"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sokg2"]
+bg_color = Color(0.18099704, 0.20617682, 0.2649177, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16470589, 0.18431373, 0.22745098, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uymjd"]
+bg_color = Color(0.101960786, 0.11372549, 0.14117648, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.19607843, 0.21960784, 0.27450982, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.43137255)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xbf24"]
+bg_color = Color(0.19607843, 0.21960784, 0.27450982, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oqlrx"]
+bg_color = Color(0.3882353, 0.4, 0.94509804, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nie8p"]
+bg_color = Color(0.3882353, 0.4, 0.94509804, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y70n7"]
+content_margin_left = 2.0
+content_margin_right = 2.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[resource]
+default_font_size = 13
+Button/fonts/font = ExtResource("1_jgayo")
+Button/styles/disabled = ExtResource("1_w3myb")
+Button/styles/focus = ExtResource("1_w3myb")
+Button/styles/hover = ExtResource("2_jgayo")
+Button/styles/hover_pressed = ExtResource("2_jgayo")
+Button/styles/normal = ExtResource("1_w3myb")
+Button/styles/pressed = ExtResource("3_lm271")
+CheckBox/fonts/font = ExtResource("1_jgayo")
+CheckBox/styles/disabled = ExtResource("4_pj44w")
+CheckBox/styles/focus = ExtResource("4_pj44w")
+CheckBox/styles/hover = ExtResource("4_pj44w")
+CheckBox/styles/hover_pressed = ExtResource("5_hpkgt")
+CheckBox/styles/normal = ExtResource("4_pj44w")
+CheckBox/styles/pressed = ExtResource("5_hpkgt")
+CheckButton/fonts/font = ExtResource("1_jgayo")
+CodeEdit/fonts/font = ExtResource("1_jgayo")
+ColorPickerButton/fonts/font = ExtResource("1_jgayo")
+FoldableContainer/fonts/font = ExtResource("1_jgayo")
+GraphNodeTitleLabel/fonts/font = null
+ItemList/fonts/font = null
+Label/fonts/font = ExtResource("7_jgayo")
+LineEdit/fonts/font = ExtResource("7_jgayo")
+LinkButton/fonts/font = ExtResource("1_jgayo")
+MenuBar/fonts/font = ExtResource("1_jgayo")
+MenuButton/fonts/font = ExtResource("1_jgayo")
+OptionButton/fonts/font = ExtResource("1_jgayo")
+OptionButton/styles/focus = ExtResource("7_v7g10")
+OptionButton/styles/hover = ExtResource("8_ncfnl")
+OptionButton/styles/hover_pressed = ExtResource("8_ncfnl")
+OptionButton/styles/normal = ExtResource("7_v7g10")
+OptionButton/styles/pressed = ExtResource("7_v7g10")
+PanelContainer/styles/panel = ExtResource("9_rmiav")
+PopupMenu/constants/v_separation = 8
+PopupMenu/fonts/font = ExtResource("1_jgayo")
+PopupMenu/fonts/font_separator = ExtResource("1_jgayo")
+PopupMenu/fonts/title_font = ExtResource("1_jgayo")
+PopupMenu/styles/hover = SubResource("StyleBoxFlat_sokg2")
+PopupMenu/styles/panel = SubResource("StyleBoxFlat_uymjd")
+ProgressBar/fonts/font = ExtResource("1_jgayo")
+RichTextLabel/fonts/bold_font = null
+RichTextLabel/fonts/bold_italics_font = null
+RichTextLabel/fonts/italics_font = null
+RichTextLabel/fonts/mono_font = null
+RichTextLabel/fonts/normal_font = null
+TabBar/fonts/font = null
+TabContainer/fonts/font = null
+TextEdit/fonts/font = ExtResource("7_jgayo")
+TooltipLabel/fonts/font = null
+Tree/fonts/font = ExtResource("1_jgayo")
+Tree/fonts/title_button_font = ExtResource("1_jgayo")
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_xbf24")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_oqlrx")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_nie8p")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_y70n7")
+Window/fonts/title_font = ExtResource("1_jgayo")

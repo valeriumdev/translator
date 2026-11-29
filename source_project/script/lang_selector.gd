@@ -29,6 +29,7 @@ func _ready() -> void:
 	item_selected.connect(
 		func (new_item_index_selected : int) -> void:
 			Singleton.config.call("set_" + get_name(), new_item_index_selected)
+			%translate_reqwest.add_request()
 	)
 
 func _create_language_items() -> void:

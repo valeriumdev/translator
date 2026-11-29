@@ -5,16 +5,169 @@
 [ext_resource type="Script" uid="uid://b2du70o68k7a6" path="res://script/always_on_top.gd" id="3_xcrjw"]
 [ext_resource type="Texture2D" uid="uid://cucbpwdn1pv5x" path="res://icon/swap.svg" id="4_vqisl"]
 [ext_resource type="Script" uid="uid://fxg58f8dvkiq" path="res://script/text.gd" id="5_xcrjw"]
+[ext_resource type="Script" uid="uid://dtvkebgsdld6t" path="res://scene/swap.gd" id="6_j2m3p"]
 [ext_resource type="Texture2D" uid="uid://bmjce82a3dpgm" path="res://icon/clipboard-pen.svg" id="7_vqisl"]
 [ext_resource type="Texture2D" uid="uid://bb2a0hn75ini5" path="res://icon/x.svg" id="7_xcrjw"]
+[ext_resource type="StyleBox" uid="uid://b74h1uscqx5bb" path="res://theme/button_hover.tres" id="8_4auga"]
+[ext_resource type="StyleBox" uid="uid://cvfae0k1mk2wx" path="res://theme/button_pressed.tres" id="8_vgdfm"]
 [ext_resource type="Script" uid="uid://cietxcjt3h621" path="res://script/translate_reqwest.gd" id="8_vqisl"]
 [ext_resource type="Texture2D" uid="uid://brbqlvjwwb5od" path="res://icon/copy.svg" id="8_xcrjw"]
+[ext_resource type="Script" uid="uid://cgu408vcp7igd" path="res://scene/clean.gd" id="9_1ipsn"]
+[ext_resource type="Script" uid="uid://bieormnik8wy3" path="res://script/copy.gd" id="10_d87ij"]
+[ext_resource type="Texture2D" uid="uid://dgup6ya8o8lu2" path="res://icon/check.svg" id="11_1ipsn"]
+
+[sub_resource type="Animation" id="Animation_vgdfm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_nqtmw"]
+resource_name = "swap_anim1"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.22, 0.3),
+"transitions": PackedFloat32Array(0.5, -2, 0.5),
+"update": 0,
+"values": [-3.141592653589793, 0.20943951023931956, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tjyu7"]
+_data = {
+&"RESET": SubResource("Animation_vgdfm"),
+&"swap_anim1": SubResource("Animation_nqtmw")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xcrjw"]
+bg_color = Color(0.08627451, 0.09803922, 0.12156863, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18039216, 0.19607843, 0.24313726, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_bottom = 3.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vq2wp"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kjcoq"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fje11"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n2xhd"]
+bg_color = Color(0.10980392, 0.1254902, 0.15686275, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18039216, 0.19607843, 0.24313726, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_bottom = 3.0
+
+[sub_resource type="Animation" id="Animation_j2m3p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [" Копировать"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:icon")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("8_xcrjw")]
+}
+
+[sub_resource type="Animation" id="Animation_4auga"]
+resource_name = "copy_pressed"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1.7),
+"update": 0,
+"values": [Color(0.0627451, 0.7254902, 0.5058824, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": ["Скопировано", " Копировать"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:icon")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("11_1ipsn"), ExtResource("8_xcrjw")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vgdfm"]
+_data = {
+&"RESET": SubResource("Animation_j2m3p"),
+&"copy_pressed": SubResource("Animation_4auga")
+}
 
 [node name="Ui" type="CanvasLayer" unique_id=1103975924]
 
@@ -23,16 +176,28 @@ unique_name_in_owner = true
 process_mode = 3
 script = ExtResource("8_vqisl")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2125370975]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -31.0
+offset_top = -37.0
+offset_right = 31.0
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05882353, 0.06666667, 0.08235294, 1)
+
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=54095841]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 7
+theme_override_constants/margin_bottom = 7
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1570283326]
 layout_mode = 2
@@ -52,6 +217,7 @@ text = "Размер шрифта"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
+value = 20.0
 rounded = true
 allow_greater = true
 alignment = 1
@@ -61,18 +227,23 @@ script = ExtResource("2_mnow5")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 10
+offset_transform_enabled = true
+offset_transform_position = Vector2(-1, 0)
 button_pressed = true
-text = "Всегда сверху"
+text = "Всегда сверху "
 script = ExtResource("3_xcrjw")
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=672581915]
 layout_mode = 2
+theme_override_constants/separation = 10
 alignment = 1
 
 [node name="lang_from" type="OptionButton" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1795844733]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_pivot = Vector2(190.5, 11)
 alignment = 1
 selected = 0
 item_count = 11
@@ -103,13 +274,21 @@ script = ExtResource("2_xcrjw")
 [node name="swap" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=509349097]
 unique_name_in_owner = true
 layout_mode = 2
+offset_transform_enabled = true
 icon = ExtResource("4_vqisl")
 icon_alignment = 1
+script = ExtResource("6_j2m3p")
+
+[node name="swap_anim" type="AnimationPlayer" parent="MarginContainer/VBoxContainer/HBoxContainer3/swap" unique_id=12295291]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_tjyu7")
 
 [node name="lang_to" type="OptionButton" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1178342100]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_pivot = Vector2(190.5, 11)
 alignment = 1
 selected = 0
 item_count = 10
@@ -144,6 +323,7 @@ alignment = 1
 [node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=263757591]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_xcrjw")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer" unique_id=2018456071]
 layout_mode = 2
@@ -163,29 +343,37 @@ size_flags_vertical = 3
 theme_override_styles/normal = SubResource("StyleBoxEmpty_vq2wp")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_kjcoq")
 theme_override_styles/read_only = SubResource("StyleBoxEmpty_fje11")
+placeholder_text = "Ввод текста"
 wrap_mode = 1
 script = ExtResource("5_xcrjw")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1057936953]
 layout_mode = 2
+theme_override_constants/separation = 10
 alignment = 1
 
 [node name="paste" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1663748562]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
+theme_override_styles/pressed = ExtResource("8_vgdfm")
+theme_override_styles/hover = ExtResource("8_4auga")
+theme_override_styles/hover_pressed = ExtResource("8_4auga")
 text = "Вставить"
 icon = ExtResource("7_vqisl")
 
 [node name="clean" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=39007916]
 unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.41960785)
 layout_mode = 2
 text = "Очистить"
 icon = ExtResource("7_xcrjw")
+script = ExtResource("9_1ipsn")
 
 [node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=703760816]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_n2xhd")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer2" unique_id=1860975827]
 layout_mode = 2
@@ -214,12 +402,22 @@ size_flags_horizontal = 4
 theme_override_constants/h_separation = 0
 text = " Копировать"
 icon = ExtResource("8_xcrjw")
+script = ExtResource("10_d87ij")
+
+[node name="copy_animation" type="AnimationPlayer" parent="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer2/VBoxContainer/copy" unique_id=100935914]
+unique_name_in_owner = true
+process_mode = 3
+libraries/ = SubResource("AnimationLibrary_vgdfm")
 
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/HBoxContainer2/font_size" to="MarginContainer/VBoxContainer/HBoxContainer2/font_size" method="_on_value_changed"]
 [connection signal="button_up" from="MarginContainer/VBoxContainer/HBoxContainer2/always_on_top" to="MarginContainer/VBoxContainer/HBoxContainer2/always_on_top" method="_on_button_up"]
 [connection signal="button_up" from="MarginContainer/VBoxContainer/HBoxContainer3/swap" to="MarginContainer/VBoxContainer/HBoxContainer3/lang_from" method="_on_swap_button_up"]
+[connection signal="button_up" from="MarginContainer/VBoxContainer/HBoxContainer3/swap" to="MarginContainer/VBoxContainer/HBoxContainer3/swap" method="_on_button_up"]
 [connection signal="focus_entered" from="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/text" to="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/text" method="_on_focus_entered"]
 [connection signal="text_changed" from="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/text" to="translate_reqwest" method="add_request"]
+[connection signal="text_changed" from="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/text" to="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer/clean" method="_on_text_changed"]
+[connection signal="text_set" from="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/text" to="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer/clean" method="_on_text_changed"]
 [connection signal="button_up" from="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer/paste" to="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/text" method="_on_paste_button_up"]
 [connection signal="button_up" from="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer/clean" to="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/text" method="_on_clean_button_up"]
 [connection signal="button_up" from="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer2/VBoxContainer/copy" to="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/text" method="_on_copy_button_up"]
+[connection signal="button_up" from="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer2/VBoxContainer/copy" to="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer2/VBoxContainer/copy" method="_on_button_up"]

@@ -14,7 +14,9 @@ config/name="translator"
 run/main_scene="uid://dss8vm6q5yhwd"
 config/features=PackedStringArray("4.7", "Forward Plus")
 run/low_processor_mode=true
-config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0.05882353, 0.06666667, 0.08235294, 1)
+boot_splash/image="uid://ca2dt1em58u6b"
+config/icon="uid://blffbft76n53g"
 
 [autoload]
 

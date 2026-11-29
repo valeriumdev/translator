@@ -6,6 +6,7 @@ var last_url : String = ""
 func _ready() -> void:
 	%swap.button_up.connect(add_request)
 	%paste.button_up.connect(add_request)
+	
 
 func add_request() -> void:
 	var text : String = %text.get_text().uri_encode()
@@ -34,8 +35,8 @@ func _parse_json(body : PackedByteArray) -> void:
 		return
 	var response_data : Variant = json.get_data()
 	var translated_text: String = ""
-	if response_data is Array and not response_data.is_empty() and response_data[0] is Array:
+	if !%text.get_text().is_empty() && response_data is Array && !response_data.is_empty() && response_data[0] is Array:
 		for sentence in response_data[0]:
-			if sentence is Array and not sentence.is_empty() and sentence[0] is String:
+			if sentence is Array && !sentence.is_empty() && sentence[0] is String:
 				translated_text += sentence[0]
 	%translated_text.set_text(translated_text)

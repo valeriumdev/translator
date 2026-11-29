@@ -11,12 +11,6 @@ static func check(value : Variant,expected : Variant, error_text : String) -> Ex
 		Singleton.receive_error(error_text)
 	return Expected.new(_is_ok)
 
-static func ok() -> Expected:
-	return Expected.new(true)
-
-static func got_error() -> Expected:
-	return Expected.new(false)
-
 func _and_then(callable : Callable) -> Expected:
 	if is_ok:
 		return callable.call()

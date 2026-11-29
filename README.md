@@ -1,6 +1,6 @@
 простенький переводчик,сохраняет настройки,в том числе позиция и размер окна,сделан для личного использования что бы не табаться туда-сюда
 
-<img width="793" height="301" alt="{A926C52A-4631-45ED-ADFA-5E6F6DF1199E}" src="https://github.com/user-attachments/assets/309649dc-b9d9-4856-a0de-05fb32c8ce4d" />
+<img width="794" height="330" alt="{31F98DD1-CC46-4F1C-A521-9AEC4A8026C0}" src="https://github.com/user-attachments/assets/45ed539c-48e1-4215-b141-f3177315c3a9" />
 
 установка:  
 скачайте и распакуйте архив со страницы релизов  
