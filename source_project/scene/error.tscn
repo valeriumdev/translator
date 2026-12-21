@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://biagmib2dnlhm"]
 
-[ext_resource type="Script" uid="uid://bn2foaxhunf3j" path="res://script/error.gd" id="1_vkwl0"]
+[ext_resource type="Script" uid="uid://bn2foaxhunf3j" path="res://script/ErrorLabel.gd" id="1_vkwl0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_37dkl"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="GDScript" id="GDScript_vkwl0"]
 script/source = "extends Button
@@ -19,6 +22,7 @@ color = Color(0, 0, 0, 0.78431374)
 script = ExtResource("1_vkwl0")
 
 [node name="text" type="Label" parent="." unique_id=710222958]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,7 +33,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="Button" type="Button" parent="." unique_id=225727093]
+[node name="accept" type="Button" parent="." unique_id=225727093]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -37,11 +42,11 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -92.5
-offset_top = -31.0
+offset_top = -43.0
 offset_right = 92.5
+offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 0
-text = "Принять и смириться."
+theme_override_styles/focus = SubResource("StyleBoxFlat_37dkl")
+text = " Принять и смириться. "
 script = SubResource("GDScript_vkwl0")
-
-[connection signal="button_up" from="Button" to="." method="_on_button_button_up"]

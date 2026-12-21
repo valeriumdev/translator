@@ -21,6 +21,7 @@ config/icon="uid://blffbft76n53g"
 [autoload]
 
 Singleton="*uid://bht6uhv15ly00"
+AppConfig="*uid://cdbhy2njf2oro"
 
 [display]
 

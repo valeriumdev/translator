@@ -1,31 +1,25 @@
 extends Node
 
-var error_canvas : CanvasLayer = (
-	func() -> CanvasLayer :
-		var layer : CanvasLayer = CanvasLayer.new()
-		layer.set_layer(10)
-		return layer
-		).call()
-var config : Config = Config.new()
+var _error_canvas := CanvasLayer.new()
+var _last_error_label: ErrorLabel = null
+var _last_error_text: String = ""
 
 func receive_error(text : String) -> void:
 	push_error(text)
-	error_canvas.add_child(ErrorLabel.create(text))
+	if is_instance_valid(_last_error_label) and _last_error_text == text:
+		_last_error_label.increment_count()
+		return
+	_last_error_text = text
+	_last_error_label = ErrorLabel.create(text)
+	_error_canvas.add_child(_last_error_label)
 
 func _ready() -> void:
-	add_sibling.call_deferred(error_canvas)
-	config.load_settings()
-	if !config.settings_exist():
-		return
-	DisplayServer.window_set_position(config.get_window_position())
-	DisplayServer.window_set_size(config.get_window_size())
-
-func _exit_tree() -> void:
-	config.save_config()
+	_error_canvas.set_layer(10)
+	add_sibling.call_deferred(_error_canvas)
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_IN  || what == NOTIFICATION_APPLICATION_FOCUS_OUT :
+	if what == NOTIFICATION_APPLICATION_FOCUS_IN  or what == NOTIFICATION_APPLICATION_FOCUS_OUT :
 		_window_focus_changes(what == NOTIFICATION_APPLICATION_FOCUS_IN)
 
 func _window_focus_changes(is_focused : bool) -> void :
-	get_tree().set_pause(!is_focused)
+	OS.set_low_processor_usage_mode(not is_focused)
